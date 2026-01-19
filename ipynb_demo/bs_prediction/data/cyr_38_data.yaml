@@ -1,0 +1,13 @@
+data:
+  target: main.DataModuleFromConfig
+  params:
+    batch_size: 32
+    num_workers: 8
+    train:
+      target: taming.data.PM_Data.DataTrain
+      params:
+        training_list_file: ./MolDBG/ipynb_demo/bs_prediction/data/Test_cyrpocket_38.json
+    validation:
+      target: taming.data.PM_Data.DataVal
+      params:
+        val_list_file: ./MolDBG/ipynb_demo/bs_prediction/data/Test_cyrpocket_38.json
