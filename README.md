@@ -9,7 +9,7 @@
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/release/python-380/)
 [![Pytorch Lightning](https://img.shields.io/badge/pytorch-lightning-red.svg)](https://www.pytorchlightning.ai/) -->
 
-**MolDBG: A Multiple Scenario Unified Framework for Drug-Target Affinity Prediction, Binding Sites Identification and Molecular Generation**
+**MolDBG: A site-aware representation learning framework for unified molecular interaction modeling and generative design**
 
 [**Abstract**](#🧬-abstract) | [**Architecture**](#🧠-model-architecture) | [**Project**](#📂-project-structure) | [**Installation**](#🛠️-installation) | [**Usage**](#🚀-usage) | [**Results**](#📊-evaluation-results) | [**Citation**](#📜-citation)
 
@@ -19,14 +19,14 @@
 
 ## 🧬 Abstract
 
-Predicting drug-target affinity and designing novel therapeutic agents remain pivotal yet formidable challenges in drug discovery. A particular bottleneck lies in the *de novo* generation of high-affinity molecules tailored to specific protein targets in a single step.
+Current AI-driven drug discovery models are either designed for predictive screening or generative design, and typically treat proteins as holistic, static entities. This protein-aware strategy ignores the spatial specificity of molecular interactions, frequently leading to binding-site mismatches, high false-positive rates, and failure to generalize to proteins lacking 3D structures. Furthermore, the dynamic proteome remains a formidable frontier that current AI methods struggle to navigate, such as intrinsically disordered proteins (IDPs) and cryptic pockets.
 
 **MolDBG** is a unified multi-scenario framework that integrates:
 1.  **Mol**ecular **D**rug-target affinity prediction.
 2.  **B**inding site identification (without relying on 3D structures).
 3.  Conditional molecular **G**eneration.
 
-Our approach focuses on elucidating the physicochemical interactions at the ligand-protein interface, mining the representation space governing interactions between ligand atoms and protein amino acids. MolDBG incorporates a binding site prediction task to explicitly guide the model, enforcing a hierarchical paradigm that extracts potential interaction tokens prior to learning global interaction representations. Extensive benchmarking demonstrates that MolDBG achieves state-of-the-art performance across diverse tasks, including lead optimization, site-specific affinity prediction, and cryptic pocket identification.
+We propose MolDBG, a unified site-aware deep learning framework that harmonizes drug-target affinity prediction, binding site identification, and conditional molecular generation within a single synergized architecture. The core of our work is using a site-aware learning strategy that explicitly learns to identify interaction regions before constructing the representation space for multiple tasks. It simulates the rational logic of the medicinal chemist in locating the interaction pocket before drug evaluation and design.
 
 ## 🧠 Model Architecture
 
@@ -117,7 +117,7 @@ We provide Jupyter notebooks in `ipynb_demo/` for three main scenarios:
 ### If you find MolDBG useful for your research, please cite our paper:
 ```
 @article{MolDBG2026,
-  title={MolDBG: A Multiple Scenario Unified Framework for Drug-Target Affinity Prediction, Binding Sites Identification and Molecular Generation},
+  title={MolDBG: A site-aware representation learning framework for unified molecular interaction modeling and generative design},
   journal={(Submitted)}, 
   year={2026}
 }
@@ -125,4 +125,5 @@ We provide Jupyter notebooks in `ipynb_demo/` for three main scenarios:
 
 ## 📧 Contact
 Please feel free to contact us for any further questions.
+
 - `Min Li`: `limin AT mail.csu.edu.cn`

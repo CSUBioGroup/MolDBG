@@ -1,0 +1,60 @@
+model:
+  base_learning_rate: 1.0
+  target: taming.models.MolDBG_Trainer.MolDBGModelTrainer
+  params:
+    pretrain_flag: False
+    model_flag: 2 
+    norm_label: True
+    mean: 5.827624
+    std: 1.861457
+    opt_config:
+      lr_start: 1.0e-6
+      lr_max: 1.0e-4
+      lr_min: 1.0e-6
+      warm_up_steps: 1500
+      max_decay_steps: 27000 # 20 epoch=27631
+      verbosity_interval: 500
+      beta1: 0.9
+      beta2: 0.98
+    model_config:
+      target: taming.modules.autoencoder.MolDBG_Model.MolDBGModel
+      params:
+        p_len: 1024
+        m_len: 256
+        mask_rate: 0.0
+        proteins_llm: ./pretrain_ckpt/esm2_t30
+        mols_llm: ./pretrain_ckpt/molformer
+        mid_config:
+          target: taming.modules.autoencoder.MidModule.Mid_Module
+          params:
+            m_len: 256
+            dim: 768
+            p_dim: 640
+            m_dim: 768
+            m_num_layer: 4
+            m_head: 16
+            q_num_layer: 2
+            q_head: 32
+            dp_out: 0.1
+        decoder_config:
+          target: taming.modules.autoencoder.Decode_Module.Decode_Module
+          params:
+            p_len: 1024
+            m_len: 256 
+            dim: 768
+            m_layer: 8
+            num_heads: 16
+            dp_out: 0.1
+            m_class: 2362
+            num_experts: 8
+            top_k: 2
+
+    loss_config:
+      target: taming.modules.losses.loss.MolDBG_Loss
+      params:
+        p_weight: 1.0
+        m_weight: 1.0
+        t_weight: 1.0
+        lamda: 1.0
+        posi_wt: 10.0
+
